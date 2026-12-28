@@ -1,0 +1,138 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Lora', Georgia, serif;
+    color: #171717;
+    background-color: #FAF8F2;
+}
+
+/* HEADER */
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 45px 4% 50px;
+    gap: 40px;
+}
+
+.intro-main {
+    max-width: 750px;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 500;
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+.bio {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.contact {
+    text-align: right;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: nowrap;
+    padding-top: 8px;
+}
+
+.contact p {
+    margin: 0 0 5px;
+}
+
+/* CREDITS GRID */
+
+.credits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0 2% 50px;
+}
+
+.credit {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+}
+
+.credit img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* HOVER INFORMATION BOX */
+
+.credit-info {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 86%;
+    padding: 14px 10px;
+    background: rgba(255, 255, 255, 0.88);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.credit:hover .credit-info {
+    opacity: 1;
+}
+
+.credit-info p {
+    margin: 3px 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .credits {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 650px) {
+    .intro {
+        flex-direction: column;
+        gap: 18px;
+        padding: 30px 5%;
+    }
+
+    .contact {
+        text-align: left;
+        padding-top: 0;
+    }
+
+    .credits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0 3% 30px;
+    }
+
+    .credit-info {
+        opacity: 1;
+        width: 90%;
+        padding: 6px 4px;
+    }
+
+    .credit-info p {
+        font-size: 10px;
+    }
+}
