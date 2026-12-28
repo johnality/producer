@@ -54,9 +54,9 @@ h1 {
 
 .credits {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-    padding: 0 2% 50px;
+    padding: 0 4% 50px;
 }
 
 .credit {
@@ -77,12 +77,13 @@ h1 {
 .credit-info {
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 86%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
     padding: 14px 10px;
     background: rgba(255, 255, 255, 0.88);
     text-align: center;
+    color: #000000;
     opacity: 0;
     transition: opacity 0.25s ease;
     pointer-events: none;
@@ -96,13 +97,19 @@ h1 {
     margin: 3px 0;
     font-size: 13px;
     line-height: 1.4;
+    color: #000000;
+}
+
+.credit-info strong,
+.credit-info em {
+    color: #000000;
 }
 
 /* TABLET */
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
     .credits {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -120,11 +127,11 @@ h1 {
         padding-top: 0;
     }
 
-    .credits {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        padding: 0 3% 30px;
-    }
+.credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 5% 30px;
+}
 
     .credit-info {
         opacity: 1;
